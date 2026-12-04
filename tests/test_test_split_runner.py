@@ -109,7 +109,6 @@ def test_the_key_is_read_from_the_env_file_when_the_environment_has_none(
     project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.delenv("OPENROUTER_API_KEY")
-    monkeypatch.setattr(test_split_runner, "KEYS_FILE", project / "no-such-file")
     (project / ".env").write_text("OPENROUTER_API_KEY='made-up-key'\n")
     assert test_split_runner.read_key() == "made-up-key"
 
@@ -118,7 +117,6 @@ def test_a_missing_key_stops_the_run_with_a_message_naming_the_env_file(
     project: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.delenv("OPENROUTER_API_KEY")
-    monkeypatch.setattr(test_split_runner, "KEYS_FILE", project / "no-such-file")
     (project / ".env").write_text("OPENROUTER_API_KEY=\n")
     with pytest.raises(SystemExit, match=".env.example"):
         test_split_runner.read_key()

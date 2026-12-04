@@ -17,7 +17,6 @@ from score_predictions import score_predictions
 
 ROOT = Path(__file__).parent
 KEY_NAME = "OPENROUTER_API_KEY"
-KEYS_FILE = Path.home() / ".api-keys"
 INSTRUCTIONS = "Which class best describes the text?"
 RESULT_COLUMNS = ["id", "class", "predicted", "confidence", "input_tokens", "cost"]
 SAMPLE_SEED = 0
@@ -26,14 +25,13 @@ csv.field_size_limit(sys.maxsize)
 
 
 def read_key() -> str:
-    """The OpenRouter key from the environment, else the repo's .env, else ~/.api-keys."""
+    """The OpenRouter key from the environment, else from the repo's .env file."""
     if os.environ.get(KEY_NAME):
         return os.environ[KEY_NAME]
-    line = re.compile(rf"^\s*(?:export\s+)?{KEY_NAME}=(.+)$")
-    for path in (ROOT / ".env", KEYS_FILE):
-        if not path.is_file():
-            continue
-        for raw in path.read_text(encoding="utf-8").splitlines():
+    env_file = ROOT / ".env"
+    if env_file.is_file():
+        line = re.compile(rf"^\s*(?:export\s+)?{KEY_NAME}=(.+)$")
+        for raw in env_file.read_text(encoding="utf-8").splitlines():
             match = line.match(raw)
             if match:
                 return match.group(1).strip().strip("'\"")
