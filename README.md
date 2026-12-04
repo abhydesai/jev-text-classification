@@ -6,8 +6,9 @@ no downloadable weights; this project calls it through OpenRouter.
 
 This project runs Jev on three public text classification datasets: IMDB, AG News and
 Banking77. It compares Jev with three other models: two chat models, Claude Haiku 5.5 and
-Gemini 3.5 Flash-Lite, and a fine-tuned DistilBERT. It is set up so that a new dataset can
-be added with one folder and one schema file.
+Gemini 3.5 Flash-Lite, and a fine-tuned DistilBERT. The two chat models are also called
+through OpenRouter, with the same API key as Jev. It is set up so that a new dataset can be
+added with one folder and one schema file.
 
 ## Results
 
@@ -121,8 +122,8 @@ uv run baselines/classify_with_llm.py imdb google/gemini-3.5-flash-lite --limit 
     --reasoning-effort minimal
 ```
 
-Repeat with `ag_news` and `banking77`. Any OpenRouter chat model id works in place of
-these two. `--limit 500` always selects the same 500 rows.
+Both models use the OpenRouter key from step 1. Repeat with `ag_news` and `banking77`.
+Any OpenRouter chat model id works in place of these two. `--limit 500` always selects the same 500 rows.
 
 ### 6. DistilBERT baseline
 
