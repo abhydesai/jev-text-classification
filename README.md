@@ -188,10 +188,12 @@ uv run --with pytest --with pyyaml --with httpx pytest tests
 
 ## Using Jev on your own dataset
 
-1. Create `datasets/<name>/` with a `test.csv` that has an id column, a text column and a
-   class column.
-2. Add `datasets/<name>/schema.yaml`. Copy one from an existing dataset; the fields the
-   scripts read are:
+The documents go in a CSV with an id column and a text column. A class column with the
+true labels is optional: with it the run is scored, without it the run only saves Jev's
+predictions.
+
+1. Create `datasets/<name>/` and put the CSV in it as `test.csv`.
+2. Add `datasets/<name>/schema.yaml`:
 
    ```yaml
    name: my_dataset
@@ -199,9 +201,11 @@ uv run --with pytest --with pyyaml --with httpx pytest tests
    columns: {id: id, text: text, target: class}
    encoding: utf-8
    splits:
-     test: {file: test.csv, rows: 1200}
+     test: {file: test.csv}
    ```
 
+   `classes` is the list of answers Jev chooses from. If the CSV has no true labels,
+   leave `target` out: `columns: {id: id, text: text}`.
 3. Run Jev on a small sample first, then on everything:
 
    ```
@@ -213,9 +217,11 @@ uv run --with pytest --with pyyaml --with httpx pytest tests
 4. Optional: add `datasets/<name>/class_descriptions.yaml` with one line per class, and
    run with `--class-descriptions`. See `datasets/banking77/class_descriptions.yaml`.
 
-The output is the same two files described under Output files. The class column is
-needed because every run is scored. The instruction sent to Jev is the constant
-`INSTRUCTIONS` in `test_split_runner.py`.
+Every run writes `results/<name>/<model>_test_predictions.csv`, with one row per document:
+its id, Jev's predicted class and the confidence value Jev returned with it. With true
+labels it also writes the metrics file described under Output files.
+
+The instruction sent to Jev is the constant `INSTRUCTIONS` in `test_split_runner.py`.
 
 ## Scripts
 

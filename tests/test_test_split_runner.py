@@ -80,3 +80,26 @@ def test_a_finished_run_saves_metrics_with_the_total_cost(project: Path) -> None
     metrics = yaml.safe_load(metrics_path.read_text())
     assert metrics["accuracy"] == 0.5
     assert metrics["cost_usd"] == 2.0
+
+
+def test_a_dataset_with_no_target_column_saves_predictions_and_skips_scoring(
+    project: Path,
+) -> None:
+    dataset_dir = project / "datasets" / "unlabelled"
+    dataset_dir.mkdir()
+    schema = {**SCHEMA, "name": "unlabelled", "columns": {"id": "id", "text": "text"}}
+    (dataset_dir / "schema.yaml").write_text(yaml.safe_dump(schema))
+    with (dataset_dir / "test.csv").open("w", newline="") as file:
+        csv.writer(file).writerows([["id", "text"], ["u0", "meows"], ["u1", "barks"]])
+
+    test_split_runner.run_over_test_rows("unlabelled", "fake/model", None, 1, always_cat)
+
+    results_dir = project / "results" / "unlabelled"
+    results = test_split_runner.read_results(
+        results_dir / "fake_model_test_predictions.csv"
+    )
+    assert [(row["id"], row["predicted"]) for row in results] == [
+        ("u0", "cat"),
+        ("u1", "cat"),
+    ]
+    assert not (results_dir / "fake_model_test_metrics.json").exists()

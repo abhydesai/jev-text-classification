@@ -44,14 +44,18 @@ def load_schema(dataset: str) -> dict:
 
 
 def load_test_rows(dataset: str, schema: dict, limit: int | None) -> list[dict]:
-    """The test rows as id, class, text; a fixed random sample when limit is given."""
+    """The test rows as id, class, text; a fixed random sample when limit is given.
+
+    class is empty when the schema names no target column.
+    """
     columns = schema["columns"]
+    target = columns.get("target")
     path = ROOT / "datasets" / dataset / schema["splits"]["test"]["file"]
     with path.open(newline="", encoding=schema["encoding"]) as file:
         rows = [
             {
                 "id": row[columns["id"]],
-                "class": row[columns["target"]],
+                "class": row[target] if target else "",
                 "text": row[columns["text"]],
             }
             for row in csv.DictReader(file)
@@ -96,6 +100,7 @@ def run_over_test_rows(
     """Answer each test row not yet in the results file, then score the file.
 
     answer_row returns predicted, confidence, input_tokens and cost for one row.
+    Scoring is skipped when the schema names no target column.
     """
     schema = load_schema(dataset)
     rows = load_test_rows(dataset, schema, limit)
@@ -119,5 +124,10 @@ def run_over_test_rows(
             if count % 500 == 0:
                 file.flush()
                 print(f"  {count}/{len(todo)}", flush=True)
-    cost = sum(float(row["cost"]) for row in read_results(out_path))
-    score_predictions(dataset, model, out_path, {"cost_usd": round(cost, 4)})
+    results = read_results(out_path)
+    cost = round(sum(float(row["cost"]) for row in results), 4)
+    if schema["columns"].get("target"):
+        score_predictions(dataset, model, out_path, {"cost_usd": cost})
+    else:
+        saved = out_path.relative_to(ROOT)
+        print(f"{dataset} | {model} | rows {len(results)} | cost ${cost} | saved {saved}")
