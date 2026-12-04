@@ -4,17 +4,21 @@ Jev is a hosted classification model from TypeSafe. You send it a document and a
 with a fixed list of answers, and it returns one answer with a probability for each. It has
 no downloadable weights; this project calls it through OpenRouter.
 
-This project runs Jev on three public text classification datasets and compares it with two
-chat models and a fine-tuned DistilBERT. It is set up so that a new dataset can be added
-with one folder and one schema file.
+This project runs Jev on three public text classification datasets: IMDB, AG News and
+Banking77. It compares Jev with three other models: two chat models, Claude Haiku 5.5 and
+Gemini 3.5 Flash-Lite, and a fine-tuned DistilBERT. It is set up so that a new dataset can
+be added with one folder and one schema file.
 
 ## Results
 
 Jev, with no training data, scores about the same as the two chat models at a lower cost.
-A fine-tuned DistilBERT is ahead of all three on the datasets with more classes, and behind
-them on IMDB.
+The fine-tuned DistilBERT is ahead of Jev and both chat models on AG News and Banking77,
+and behind them on IMDB.
 
-### Full test sets
+### Accuracy on the full test sets
+
+Jev and DistilBERT were run on every test row. The chat models were not run on the full
+test sets.
 
 | Dataset | Classes | Test rows | Jev 1.14 | Jev 1.14 with class descriptions | DistilBERT, fine-tuned |
 |---|---|---|---|---|---|
@@ -33,10 +37,11 @@ training examples per class.</sub>
 On Banking77, class descriptions raise Jev from 79.8% to 85.9%. One class explains much of
 that: `get_physical_card` is about the card's PIN, which the name does not say.
 
-### All four models on a 500-row sample of each test set
+### Accuracy on a 500-row sample of each test set
 
-The chat models were run on 500 test rows per dataset, not the full test sets. This table
-scores every model on those 500 rows, so the four columns are comparable.
+Claude Haiku 5.5 and Gemini 3.5 Flash-Lite were run on a fixed random sample of 500 test
+rows per dataset. This table scores Jev and DistilBERT on those 500 rows too, so the
+columns are comparable.
 
 | Dataset | Jev 1.14 | Claude Haiku 5.5 | Gemini 3.5 Flash-Lite | DistilBERT, fine-tuned |
 |---|---|---|---|---|
@@ -45,10 +50,8 @@ scores every model on those 500 rows, so the four columns are comparable.
 | Banking77 | 80.4% | 74.2% | 79.4% | **92.4%** |
 
 <sub>Bold marks the best accuracy in each row.</sub><br>
-<sub>The 500 rows are one fixed random sample of each dataset's test set, identical for
-every model.</sub><br>
-<sub>The chat models get the same instruction and class names as Jev, and must answer with
-one of the class names.</sub>
+<sub>The chat models get the instruction and class names that Jev gets, and must answer
+with one of the class names.</sub>
 
 ### Cost of the 500-row sample
 
@@ -219,7 +222,7 @@ needed because every run is scored. The instruction sent to Jev is the constant
 |---|---|
 | `prepare_datasets.py` | Downloads IMDB, AG News and Banking77 and writes each as CSVs with a `schema.yaml` |
 | `classify_with_jev.py` | Sends a dataset's test rows to Jev and scores the answers |
-| `baselines/classify_with_llm.py` | The same with any OpenRouter chat model, for comparison |
+| `baselines/classify_with_llm.py` | Sends a dataset's test rows to any OpenRouter chat model and scores the answers |
 | `baselines/train_distilbert_baseline.py` | Fine-tunes DistilBERT on the train split and scores the test split |
 | `score_predictions.py` | Scores a predictions CSV against the test labels and saves the metrics |
 | `compare_models_on_shared_rows.py` | Compares a dataset's models on the test rows all of them answered |
@@ -240,7 +243,7 @@ needed because every run is scored. The instruction sent to Jev is the constant
 - **Billing is on input tokens only.** The class list and descriptions are sent with every
   request, so many classes or long descriptions raise the cost per row.
 - **Chat models.** Gemini 3.5 Flash-Lite will not run with reasoning off, hence
-  `--reasoning-effort minimal` above.
+  `--reasoning-effort minimal` in Usage step 5.
 
 ## Limits of this comparison
 
