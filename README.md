@@ -60,15 +60,122 @@ December 2026.</sub>
 
 Every number above comes from a metrics file in `results/`.
 
-## Setup
+## Usage
 
-1. Put an OpenRouter key in the environment as `OPENROUTER_API_KEY`, or in `~/.api-keys`
-   as a line `OPENROUTER_API_KEY=...`.
-2. Install [uv](https://docs.astral.sh/uv/). The scripts list their own packages, so
-   `uv run <script>.py` works with no further setup. Without uv, install
-   `requirements.txt`.
-3. Download the three datasets: `uv run prepare_datasets.py`. The repo holds their schema
-   files; the CSVs are not committed.
+These steps reproduce every number in the Results section. All commands run from the
+repo root.
+
+### 1. Setup
+
+- Install [uv](https://docs.astral.sh/uv/). The scripts list their own packages, so
+  `uv run <script>.py` needs no further setup. Without uv, install `requirements.txt`.
+- For the Jev and chat-model steps, put an OpenRouter key in the environment as
+  `OPENROUTER_API_KEY`, or in `~/.api-keys` as a line `OPENROUTER_API_KEY=...`.
+
+### 2. Download the datasets
+
+```
+uv run prepare_datasets.py
+```
+
+This downloads IMDB, AG News and Banking77 from the Hugging Face hub and writes
+`train.csv` and `test.csv` into each `datasets/<name>/` folder. The repo holds only the
+schema files; the CSVs are not committed. No account is needed.
+
+### 3. Start from empty results, if you want fresh runs
+
+The repo ships the predictions behind the reported numbers in `results/`. A run only
+sends rows that are not already in its predictions file, so with those files in place
+the commands below make no API calls and only rescore. To run a model again from
+scratch, delete its predictions file first, for example:
+
+```
+rm results/banking77/typesafe_jev-1.14_test_predictions.csv
+```
+
+### 4. Jev on the full test sets
+
+```
+uv run classify_with_jev.py imdb
+uv run classify_with_jev.py ag_news
+uv run classify_with_jev.py banking77
+uv run classify_with_jev.py banking77 --class-descriptions
+```
+
+Add `--limit 200` to try a fixed random sample of 200 rows first. `--workers` sets the
+number of concurrent requests (default 8).
+
+### 5. Chat-model baselines on 500 rows
+
+```
+uv run baselines/classify_with_llm.py imdb anthropic/claude-haiku-5.5 --limit 500
+uv run baselines/classify_with_llm.py imdb google/gemini-3.5-flash-lite --limit 500 \
+    --reasoning-effort minimal
+```
+
+Repeat with `ag_news` and `banking77`. Any OpenRouter chat model id works in place of
+these two. `--limit 500` always selects the same 500 rows.
+
+### 6. DistilBERT baseline
+
+Create its environment once (Python 3.11, for the pinned torch):
+
+```
+uv venv --python 3.11 .venv-baselines
+uv pip install --python .venv-baselines/bin/python -r baselines/requirements.txt
+```
+
+Then train and score each dataset:
+
+```
+.venv-baselines/bin/python baselines/train_distilbert_baseline.py banking77
+.venv-baselines/bin/python baselines/train_distilbert_baseline.py ag_news
+.venv-baselines/bin/python baselines/train_distilbert_baseline.py imdb
+```
+
+Each run fine-tunes `distilbert-base-uncased` on the train split, predicts the test
+split and scores it. The model itself is not saved. It uses a GPU when one is available
+(Apple or NVIDIA) and otherwise the CPU.
+
+### 7. Compare all models on the same rows
+
+```
+uv run compare_models_on_shared_rows.py banking77
+```
+
+This prints accuracy and cost for every model with saved predictions for the dataset,
+on the test rows that all of them answered. It produces the two 500-row tables in the Results section.
+
+## Cost and time of each step
+
+| Step | IMDB | AG News | Banking77 |
+|---|---|---|---|
+| Jev, full test set | $0.62 | $0.12 | $0.13 |
+| Jev with class descriptions, full test set | not run | not run | $0.33 |
+| Claude Haiku 5.5, 500 rows | $0.04 | $0.02 | $0.06 |
+| Gemini 3.5 Flash-Lite, 500 rows | $0.07 | $0.03 | $0.12 |
+| DistilBERT training time | 28 min | 31 min | 83 s |
+
+<sub>Costs are what OpenRouter charged in December 2026. Training times are on an Apple
+M5 Pro laptop GPU.</sub>
+
+The IMDB Jev run is the most expensive step, at $0.62.
+
+## Output files
+
+Each run writes two files to `results/<dataset>/`: `<model>_test_predictions.csv` with
+one row per document, and `<model>_test_metrics.json` with accuracy, macro F1, cost and
+per-class precision, recall and F1.
+
+Expect small differences from the reported numbers. Jev's answers vary slightly between
+identical requests, chat models are not deterministic, and DistilBERT results shift a
+little across hardware.
+
+## Tests
+
+```
+uv run --with pytest --with pyyaml --with httpx pytest tests
+```
 
 ## Using Jev on your own dataset
 
@@ -97,12 +204,9 @@ Every number above comes from a metrics file in `results/`.
 4. Optional: add `datasets/<name>/class_descriptions.yaml` with one line per class, and
    run with `--class-descriptions`. See `datasets/banking77/class_descriptions.yaml`.
 
-Each run writes two files to `results/<name>/`: `<model>_test_predictions.csv` with one row
-per document, and `<model>_test_metrics.json` with accuracy, macro F1, cost and per-class
-precision, recall and F1.
-
-The class column is needed because every run is scored. The instruction sent to Jev is the
-constant `INSTRUCTIONS` in `test_split_runner.py`.
+The output is the same two files described under Output files. The class column is
+needed because every run is scored. The instruction sent to Jev is the constant
+`INSTRUCTIONS` in `test_split_runner.py`.
 
 ## Scripts
 
@@ -113,20 +217,8 @@ constant `INSTRUCTIONS` in `test_split_runner.py`.
 | `baselines/classify_with_llm.py` | The same with any OpenRouter chat model, for comparison |
 | `baselines/train_distilbert_baseline.py` | Fine-tunes DistilBERT on the train split and scores the test split |
 | `score_predictions.py` | Scores a predictions CSV against the test labels and saves the metrics |
+| `compare_models_on_shared_rows.py` | Compares a dataset's models on the test rows all of them answered |
 | `test_split_runner.py` | Shared code for the Jev and chat-model runners: sampling, retries, resuming, saving |
-
-Examples:
-
-```
-uv run baselines/classify_with_llm.py ag_news anthropic/claude-haiku-5.5 --limit 500
-uv run baselines/classify_with_llm.py ag_news google/gemini-3.5-flash-lite --limit 500 \
-    --reasoning-effort minimal
-.venv-baselines/bin/python baselines/train_distilbert_baseline.py banking77
-uv run --with pytest --with pyyaml --with httpx pytest tests
-```
-
-The DistilBERT script needs its own environment; the commands are at the top of
-`baselines/requirements.txt`.
 
 ## What we learned about the Jev API
 
