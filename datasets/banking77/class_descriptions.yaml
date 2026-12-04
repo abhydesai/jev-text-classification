@@ -1,0 +1,79 @@
+# One-line description per Banking77 class, written by hand after reading four
+# training examples per class. No test rows were read.
+activate_my_card: Asks how to activate a new card, or says activation is failing.
+age_limit: Asks about the minimum age to open an account, or accounts for children.
+apple_pay_or_google_pay: Asks about topping up with Apple Pay or Google Pay, or says it is not working.
+atm_support: Asks which ATMs or locations accept the card for withdrawing cash.
+automatic_top_up: Asks how to set up or use automatic top-up of the balance.
+balance_not_updated_after_bank_transfer: Money sent into the account by bank transfer is not showing in the balance.
+balance_not_updated_after_cheque_or_cash_deposit: A cheque or cash deposit is not showing in the balance.
+beneficiary_not_allowed: A transfer to a beneficiary was not allowed or not possible, and the customer asks why.
+cancel_transfer: Wants to cancel a transfer already made, often because of a mistake in the details.
+card_about_to_expire: The card is close to its expiry date and the customer asks how to get a replacement.
+card_acceptance: Asks where the card is accepted or whether there are places it cannot be used.
+card_arrival: The ordered card has not arrived yet; asks where it is or how to track the delivery.
+card_delivery_estimate: Asks how long card delivery takes or when the card will arrive, or wants faster delivery.
+card_linking: Asks how to link or add a card in the app, including a card that was found again.
+card_not_working: The physical card has stopped working in general, with no specific declined payment named.
+card_payment_fee_charged: Was charged a fee for paying by card and asks why.
+card_payment_not_recognised: Sees a card payment on the statement that the customer does not recognise.
+card_payment_wrong_exchange_rate: The exchange rate applied to a card payment in a foreign currency looks wrong.
+card_swallowed: An ATM kept the card and did not give it back.
+cash_withdrawal_charge: Was charged a fee for an ATM cash withdrawal, or asks what the fee is.
+cash_withdrawal_not_recognised: Sees an ATM cash withdrawal on the statement that the customer did not make.
+change_pin: Asks how or where to change the card PIN.
+compromised_card: Believes the card details were stolen or used by someone else and wants the card blocked.
+contactless_not_working: Contactless payment with the card is not working.
+country_support: Asks which countries the service or the card is available in.
+declined_card_payment: A card payment in a shop or online was declined, and the customer asks why.
+declined_cash_withdrawal: An ATM refused to give cash or declined the card for a withdrawal.
+declined_transfer: A transfer was declined, and the customer asks why.
+direct_debit_payment_not_recognised: Sees a direct debit on the account that the customer did not set up.
+disposable_card_limits: Asks about limits on disposable virtual cards, such as how many can be made or used.
+edit_personal_details: Wants to change personal details such as name or address.
+exchange_charge: Asks what fee is charged for exchanging currency.
+exchange_rate: Asks what exchange rates are used, how they are set or where to see them.
+exchange_via_app: Asks whether and how currencies can be exchanged in the app, and which ones.
+extra_charge_on_statement: Sees an unexplained extra fee or small extra charge on the statement.
+failed_transfer: A transfer the customer tried to make failed or did not go through, and they ask why.
+fiat_currency_support: Asks which currencies can be held or exchanged in the account.
+get_disposable_virtual_card: Asks how to get a disposable virtual card or what it is for.
+get_physical_card: Asks about the PIN for a new card, such as where to find it or that it has not arrived.
+getting_spare_card: Wants an additional or second card, or asks what it costs.
+getting_virtual_card: Asks how to get a virtual card or where to find it.
+lost_or_stolen_card: The card has been lost or stolen.
+lost_or_stolen_phone: The phone used for the app has been lost or stolen.
+order_physical_card: Wants to order a physical card or asks how to get one.
+passcode_forgotten: Forgot the app passcode or password and needs to reset it.
+pending_card_payment: A card payment is still showing as pending, and the customer asks why or for how long.
+pending_cash_withdrawal: An ATM cash withdrawal is still showing as pending.
+pending_top_up: A top-up is still pending or has not completed.
+pending_transfer: A transfer is still showing as pending, and the customer asks why or for how long.
+pin_blocked: The PIN is blocked after too many wrong attempts and needs unblocking.
+receiving_money: Asks about receiving money such as a salary into the account, including in which currency.
+Refund_not_showing_up: A refund the customer expects from a merchant is not showing on the statement.
+request_refund: Wants a refund for a purchase, or wants to cancel a purchase and get the money back.
+reverted_card_payment?: A card payment was reversed or cancelled, and the customer asks why.
+supported_cards_and_currencies: Asks which cards and currencies are accepted for adding money to the account.
+terminate_account: Wants to close or delete the account.
+top_up_by_bank_transfer_charge: Asks whether topping up by bank transfer costs a fee.
+top_up_by_card_charge: Asks whether topping up with a card costs a fee, including foreign cards.
+top_up_by_cash_or_cheque: Asks whether the account can be topped up with cash or a cheque.
+top_up_failed: A top-up attempt failed or was declined.
+top_up_limits: Asks about the maximum or minimum amounts for top-ups.
+top_up_reverted: A top-up went through and was then reversed or cancelled.
+topping_up_by_card: Asks how to top up using a card, or whether other people can top up the account.
+transaction_charged_twice: The same transaction appears twice; the customer was charged twice.
+transfer_fee_charged: Was charged a fee for a transfer and asks why.
+transfer_into_account: Asks how to transfer money into the account from another account.
+transfer_not_received_by_recipient: A transfer the customer sent has not reached the recipient.
+transfer_timing: Asks how long a transfer takes to arrive.
+unable_to_verify_identity: Tried to verify identity and it is failing.
+verify_my_identity: Asks how to verify identity or which documents are needed.
+verify_source_of_funds: Asks about verifying or showing where the funds in the account came from.
+verify_top_up: Asks why a top-up or top-up card needs verifying, or how to do it.
+virtual_card_not_working: A virtual or disposable virtual card is not working or was rejected.
+visa_or_mastercard: Asks whether the card is Visa or Mastercard, or wants to choose between them.
+why_verify_identity: Asks why identity verification is required.
+wrong_amount_of_cash_received: The ATM gave a different amount of cash than requested.
+wrong_exchange_rate_for_cash_withdrawal: The exchange rate applied to a cash withdrawal abroad looks wrong.

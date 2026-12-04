@@ -1,0 +1,29 @@
+{
+  "dataset": "imdb",
+  "model": "anthropic/claude-haiku-5.5",
+  "split": "test",
+  "split_rows": 25000,
+  "cost_usd": 0.0367,
+  "rows": 500,
+  "correct": 469,
+  "accuracy": 0.938,
+  "macro_f1": 0.9379,
+  "per_class": {
+    "neg": {
+      "support": 258,
+      "predicted": 265,
+      "correct": 246,
+      "precision": 0.9283,
+      "recall": 0.9535,
+      "f1": 0.9407
+    },
+    "pos": {
+      "support": 242,
+      "predicted": 235,
+      "correct": 223,
+      "precision": 0.9489,
+      "recall": 0.9215,
+      "f1": 0.935
+    }
+  }
+}

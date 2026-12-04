@@ -1,0 +1,45 @@
+{
+  "dataset": "ag_news",
+  "model": "typesafe/jev-1.14",
+  "split": "test",
+  "split_rows": 7600,
+  "cost_usd": 0.1157,
+  "rows": 7600,
+  "correct": 6650,
+  "accuracy": 0.875,
+  "macro_f1": 0.8741,
+  "per_class": {
+    "World": {
+      "support": 1900,
+      "predicted": 1896,
+      "correct": 1695,
+      "precision": 0.894,
+      "recall": 0.8921,
+      "f1": 0.893
+    },
+    "Sports": {
+      "support": 1900,
+      "predicted": 1908,
+      "correct": 1845,
+      "precision": 0.967,
+      "recall": 0.9711,
+      "f1": 0.969
+    },
+    "Business": {
+      "support": 1900,
+      "predicted": 2352,
+      "correct": 1765,
+      "precision": 0.7504,
+      "recall": 0.9289,
+      "f1": 0.8302
+    },
+    "Sci/Tech": {
+      "support": 1900,
+      "predicted": 1444,
+      "correct": 1345,
+      "precision": 0.9314,
+      "recall": 0.7079,
+      "f1": 0.8044
+    }
+  }
+}

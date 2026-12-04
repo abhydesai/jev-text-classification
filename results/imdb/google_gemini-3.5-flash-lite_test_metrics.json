@@ -1,0 +1,29 @@
+{
+  "dataset": "imdb",
+  "model": "google/gemini-3.5-flash-lite",
+  "split": "test",
+  "split_rows": 25000,
+  "cost_usd": 0.0704,
+  "rows": 500,
+  "correct": 473,
+  "accuracy": 0.946,
+  "macro_f1": 0.946,
+  "per_class": {
+    "neg": {
+      "support": 258,
+      "predicted": 255,
+      "correct": 243,
+      "precision": 0.9529,
+      "recall": 0.9419,
+      "f1": 0.9474
+    },
+    "pos": {
+      "support": 242,
+      "predicted": 245,
+      "correct": 230,
+      "precision": 0.9388,
+      "recall": 0.9504,
+      "f1": 0.9446
+    }
+  }
+}

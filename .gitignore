@@ -1,0 +1,11 @@
+.venv*/
+__pycache__/
+.pytest_cache/
+# training checkpoints and logs
+baselines/training_output/
+# harness outputs
+panels/
+briefs/
+.claude/
+# dataset CSVs are rebuilt by prepare_datasets.py
+datasets/*/*.csv

@@ -1,0 +1,45 @@
+{
+  "dataset": "ag_news",
+  "model": "google/gemini-3.5-flash-lite",
+  "split": "test",
+  "split_rows": 7600,
+  "cost_usd": 0.0338,
+  "rows": 500,
+  "correct": 424,
+  "accuracy": 0.848,
+  "macro_f1": 0.849,
+  "per_class": {
+    "World": {
+      "support": 126,
+      "predicted": 110,
+      "correct": 102,
+      "precision": 0.9273,
+      "recall": 0.8095,
+      "f1": 0.8644
+    },
+    "Sports": {
+      "support": 122,
+      "predicted": 127,
+      "correct": 121,
+      "precision": 0.9528,
+      "recall": 0.9918,
+      "f1": 0.9719
+    },
+    "Business": {
+      "support": 119,
+      "predicted": 166,
+      "correct": 112,
+      "precision": 0.6747,
+      "recall": 0.9412,
+      "f1": 0.786
+    },
+    "Sci/Tech": {
+      "support": 133,
+      "predicted": 97,
+      "correct": 89,
+      "precision": 0.9175,
+      "recall": 0.6692,
+      "f1": 0.7739
+    }
+  }
+}

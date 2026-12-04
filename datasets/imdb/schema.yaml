@@ -1,0 +1,25 @@
+name: imdb
+title: IMDB Movie Reviews
+description: Movie reviews from IMDB labeled by sentiment polarity. The task is to predict
+  whether a review is negative or positive.
+task: single_label_text_classification
+classes:
+- neg
+- pos
+columns:
+  id: id
+  text: text
+  target: class
+format: csv
+encoding: utf-8
+splits:
+  train:
+    file: train.csv
+    rows: 25000
+  test:
+    file: test.csv
+    rows: 25000
+source:
+  hub_id: stanfordnlp/imdb
+  url: https://huggingface.co/datasets/stanfordnlp/imdb
+  reference: Maas et al., Learning Word Vectors for Sentiment Analysis, 2011

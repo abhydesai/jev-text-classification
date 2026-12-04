@@ -1,0 +1,11 @@
+# Packages for this folder's own scripts and tests:
+# prepare_datasets.py, classify_with_jev.py, score_predictions.py, tests/.
+#
+#   uv venv && uv pip install -r requirements.txt
+#
+# With uv, the scripts also run without this file (uv run <script>.py),
+# because each lists its packages at the top.
+datasets==5.2.0
+httpx==0.29.0
+pyyaml==6.0.4
+pytest==9.2.0

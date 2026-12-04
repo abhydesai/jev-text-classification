@@ -1,0 +1,28 @@
+name: ag_news
+title: AG News
+description: News article titles and descriptions from the AG corpus. The task is to predict
+  which of four topics an article belongs to.
+task: single_label_text_classification
+classes:
+- World
+- Sports
+- Business
+- Sci/Tech
+columns:
+  id: id
+  text: text
+  target: class
+format: csv
+encoding: utf-8
+splits:
+  train:
+    file: train.csv
+    rows: 120000
+  test:
+    file: test.csv
+    rows: 7600
+source:
+  hub_id: fancyzhx/ag_news
+  url: https://huggingface.co/datasets/fancyzhx/ag_news
+  reference: Zhang et al., Character-level Convolutional Networks for Text Classification,
+    2015

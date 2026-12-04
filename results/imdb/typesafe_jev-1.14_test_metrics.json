@@ -1,0 +1,29 @@
+{
+  "dataset": "imdb",
+  "model": "typesafe/jev-1.14",
+  "split": "test",
+  "split_rows": 25000,
+  "cost_usd": 0.6208,
+  "rows": 25000,
+  "correct": 23931,
+  "accuracy": 0.9572,
+  "macro_f1": 0.9572,
+  "per_class": {
+    "neg": {
+      "support": 12500,
+      "predicted": 12779,
+      "correct": 12105,
+      "precision": 0.9473,
+      "recall": 0.9684,
+      "f1": 0.9577
+    },
+    "pos": {
+      "support": 12500,
+      "predicted": 12221,
+      "correct": 11826,
+      "precision": 0.9677,
+      "recall": 0.9461,
+      "f1": 0.9568
+    }
+  }
+}
