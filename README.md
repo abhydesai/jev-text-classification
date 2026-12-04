@@ -33,7 +33,10 @@ training examples per class.</sub>
 On Banking77, class descriptions raise Jev from 79.8% to 85.9%. One class explains much of
 that: `get_physical_card` is about the card's PIN, which the name does not say.
 
-### Same 500 test rows, all models
+### All four models on a 500-row sample of each test set
+
+The chat models were run on 500 test rows per dataset, not the full test sets. This table
+scores every model on those 500 rows, so the four columns are comparable.
 
 | Dataset | Jev 1.14 | Claude Haiku 5.5 | Gemini 3.5 Flash-Lite | DistilBERT, fine-tuned |
 |---|---|---|---|---|
@@ -42,12 +45,12 @@ that: `get_physical_card` is about the card's PIN, which the name does not say.
 | Banking77 | 80.4% | 74.2% | 79.4% | **92.4%** |
 
 <sub>Bold marks the best accuracy in each row.</sub><br>
-<sub>The 500 rows are one fixed random sample per dataset. The chat models were only run on
-this sample.</sub><br>
+<sub>The 500 rows are one fixed random sample of each dataset's test set, identical for
+every model.</sub><br>
 <sub>The chat models get the same instruction and class names as Jev, and must answer with
 one of the class names.</sub>
 
-### Cost of those 500 rows
+### Cost of the 500-row sample
 
 | Dataset | Jev 1.14 | Claude Haiku 5.5 | Gemini 3.5 Flash-Lite |
 |---|---|---|---|
@@ -58,7 +61,8 @@ one of the class names.</sub>
 <sub>Bold marks the lowest cost in each row. Costs are as reported by OpenRouter in
 December 2026.</sub>
 
-Every number above comes from a metrics file in `results/`.
+The full-test-set numbers come from the metrics files in `results/`. The two 500-row
+tables come from `compare_models_on_shared_rows.py`.
 
 ## Usage
 
@@ -137,14 +141,15 @@ Each run fine-tunes `distilbert-base-uncased` on the train split, predicts the t
 split and scores it. The model itself is not saved. It uses a GPU when one is available
 (Apple or NVIDIA) and otherwise the CPU.
 
-### 7. Compare all models on the same rows
+### 7. Compare the models on the 500-row sample
 
 ```
 uv run compare_models_on_shared_rows.py banking77
 ```
 
 This prints accuracy and cost for every model with saved predictions for the dataset,
-on the test rows that all of them answered. It produces the two 500-row tables in the Results section.
+on the test rows that all of them answered. Here that is the 500-row sample, so it
+produces the two 500-row tables in the Results section.
 
 ## Cost and time of each step
 
