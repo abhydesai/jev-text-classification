@@ -1,4 +1,6 @@
 .venv*/
+# holds the OpenRouter key
+.env
 __pycache__/
 .pytest_cache/
 # training checkpoints and logs

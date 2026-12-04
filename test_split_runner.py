@@ -26,15 +26,18 @@ csv.field_size_limit(sys.maxsize)
 
 
 def read_key() -> str:
-    """The OpenRouter key from the environment, else from a NAME=value line."""
+    """The OpenRouter key from the environment, else the repo's .env, else ~/.api-keys."""
     if os.environ.get(KEY_NAME):
         return os.environ[KEY_NAME]
     line = re.compile(rf"^\s*(?:export\s+)?{KEY_NAME}=(.+)$")
-    for raw in KEYS_FILE.read_text(encoding="utf-8").splitlines():
-        match = line.match(raw)
-        if match:
-            return match.group(1).strip().strip("'\"")
-    raise SystemExit(f"{KEY_NAME} is not set and not in {KEYS_FILE}")
+    for path in (ROOT / ".env", KEYS_FILE):
+        if not path.is_file():
+            continue
+        for raw in path.read_text(encoding="utf-8").splitlines():
+            match = line.match(raw)
+            if match:
+                return match.group(1).strip().strip("'\"")
+    raise SystemExit(f"{KEY_NAME} is not set. Copy .env.example to .env and add the key.")
 
 
 def load_schema(dataset: str) -> dict:

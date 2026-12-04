@@ -7,8 +7,8 @@ no downloadable weights; this project calls it through OpenRouter.
 This project runs Jev on three public text classification datasets: IMDB, AG News and
 Banking77. It compares Jev with three other models: two chat models, Claude Haiku 5.5 and
 Gemini 3.5 Flash-Lite, and a fine-tuned DistilBERT. The two chat models are also called
-through OpenRouter, with the same API key as Jev. It is set up so that a new dataset can be
-added with one folder and one schema file.
+through OpenRouter, with the same API key as Jev. It is set up so that a new dataset can
+be added with one folder and one schema file.
 
 ## Results
 
@@ -78,8 +78,9 @@ repo root.
 
 - Install [uv](https://docs.astral.sh/uv/). The scripts list their own packages, so
   `uv run <script>.py` needs no further setup. Without uv, install `requirements.txt`.
-- For the Jev and chat-model steps, put an OpenRouter key in the environment as
-  `OPENROUTER_API_KEY`, or in `~/.api-keys` as a line `OPENROUTER_API_KEY=...`.
+- For the Jev and chat-model steps, copy `.env.example` to `.env` and add an OpenRouter
+  key to it. `.env` is git-ignored. A key set in the environment as `OPENROUTER_API_KEY`
+  is used first if there is one.
 
 ### 2. Download the datasets
 
@@ -123,7 +124,8 @@ uv run baselines/classify_with_llm.py imdb google/gemini-3.5-flash-lite --limit 
 ```
 
 Both models use the OpenRouter key from step 1. Repeat with `ag_news` and `banking77`.
-Any OpenRouter chat model id works in place of these two. `--limit 500` always selects the same 500 rows.
+Any OpenRouter chat model id works in place of these two. `--limit 500` always selects
+the same 500 rows.
 
 ### 6. DistilBERT baseline
 
