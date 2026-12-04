@@ -41,7 +41,8 @@ that: `get_physical_card` is about the card's PIN, which the name does not say.
 
 Claude Haiku 5.5 and Gemini 3.5 Flash-Lite were run on a fixed random sample of 500 test
 rows per dataset. This table scores Jev and DistilBERT on those 500 rows too, so the
-columns are comparable.
+columns are comparable. DistilBERT was trained on the training split only, so none of
+these rows was seen in training.
 
 | Dataset | Jev 1.14 | Claude Haiku 5.5 | Gemini 3.5 Flash-Lite | DistilBERT, fine-tuned |
 |---|---|---|---|---|
