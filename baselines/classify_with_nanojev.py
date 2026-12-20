@@ -119,7 +119,7 @@ def classify_and_score(
     results = classify_rows(decider, rows, classes, options, rows_per_call)
     seconds = time.perf_counter() - start
 
-    name = saved_name(checkpoint, with_descriptions, len(rows) if limit else None)
+    name = saved_name(checkpoint, with_descriptions, None if limit is None else len(rows))
     out_path = (
         test_split_runner.ROOT / "results" / dataset / f"{name}_test_predictions.csv"
     )
@@ -167,6 +167,8 @@ def main() -> None:
         help="text and class pairs scored per call, rounded down to whole rows",
     )
     args = parser.parse_args()
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be at least 1")
 
     # Imported here so that the tests, which use a stand-in for the checkpoint, need
     # neither package.
