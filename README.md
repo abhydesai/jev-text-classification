@@ -279,7 +279,7 @@ holds the time of the run, the device, the threads and the package versions.
 
 Expect small differences from the reported numbers. Jev's answers vary slightly between
 identical requests, chat models are not deterministic, and DistilBERT results shift a
-little across hardware.
+little across hardware. Nano-Jev's times depend on the machine.
 
 ## Tests and checks
 
@@ -342,7 +342,7 @@ The instruction sent to Jev is the constant `INSTRUCTIONS` in `test_split_runner
 | `baselines/train_distilbert_baseline.py` | Fine-tunes DistilBERT on the train split and scores the test split |
 | `score_predictions.py` | Scores a predictions CSV against the test labels and saves the metrics |
 | `compare_models_on_shared_rows.py` | Compares a dataset's models on the test rows all of them answered |
-| `test_split_runner.py` | Shared code for the Jev and chat-model runners: sampling, retries, resuming, saving |
+| `test_split_runner.py` | Shared code for the runners: schema loading and sampling for all of them; retries, resuming and saving for the Jev and chat-model runners |
 
 ## What we learned about the Jev API
 
