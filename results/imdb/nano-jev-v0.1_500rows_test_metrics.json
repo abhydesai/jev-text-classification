@@ -1,0 +1,37 @@
+{
+  "dataset": "imdb",
+  "model": "nano-jev-v0.1_500rows",
+  "split": "test",
+  "split_rows": 25000,
+  "device": "cpu",
+  "threads": 8,
+  "machine": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "nano_jev": "1.0.1",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "inference_seconds": 12.87,
+  "rows_per_second": 38.8,
+  "pairs_per_call": 64,
+  "rows": 500,
+  "correct": 258,
+  "accuracy": 0.516,
+  "macro_f1": 0.4421,
+  "per_class": {
+    "neg": {
+      "support": 258,
+      "predicted": 60,
+      "correct": 38,
+      "precision": 0.6333,
+      "recall": 0.1473,
+      "f1": 0.239
+    },
+    "pos": {
+      "support": 242,
+      "predicted": 440,
+      "correct": 220,
+      "precision": 0.5,
+      "recall": 0.9091,
+      "f1": 0.6452
+    }
+  }
+}

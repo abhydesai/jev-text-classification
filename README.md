@@ -10,11 +10,17 @@ Gemini 3.5 Flash-Lite, and a fine-tuned DistilBERT. The two chat models are also
 through OpenRouter, with the same API key as Jev. It is set up so that a new dataset can
 be added with one folder and one schema file.
 
+It also runs [Nano-Jev](https://pypi.org/project/nano-jev/), an open model that answers
+the same kind of question and runs on a laptop CPU. Nano-Jev is an independent project and
+is not from TypeSafe. Two of its checkpoints are run: v1.0, its default, and v0.1, an
+earlier one.
+
 ## Results
 
 Jev, with no training data, scores about the same as the two chat models at a lower cost.
 The fine-tuned DistilBERT is ahead of Jev and both chat models on AG News and Banking77,
-and behind them on IMDB.
+and behind them on IMDB. Nano-Jev, given the class names that Jev gets, is at or near
+chance on IMDB and AG News and at 5.8% or less on Banking77.
 
 ### Accuracy on the full test sets
 
@@ -66,8 +72,78 @@ with one of the class names.</sub>
 <sub>Bold marks the lowest cost in each row. Costs are as reported by OpenRouter in
 December 2026.</sub>
 
-The full-test-set numbers come from the metrics files in `results/`. The two 500-row
-tables come from `compare_models_on_shared_rows.py`.
+### Nano-Jev on the 500-row samples
+
+Both Nano-Jev checkpoints were run on the 500 sampled rows of each test set, with the
+instruction and class names that Jev gets. On Banking77 they were also run with the class
+descriptions. The Jev columns are hosted Jev's scores on those 500 rows.
+
+| Dataset | Chance | Jev 1.14 | Nano-Jev v1.0 | Nano-Jev v0.1 |
+|---|---|---|---|---|
+| IMDB | 50.0% | **93.8%** | 45.2% | 51.6% |
+| AG News | 25.0% | **87.6%** | 26.8% | 36.8% |
+| Banking77, class names | 1.3% | **80.4%** | 0.0% | 5.8% |
+| Banking77, class descriptions | 1.3% | **85.6%** | 0.6% | 1.8% |
+
+<sub>Bold marks the best accuracy in each row.</sub><br>
+<sub>Chance is one divided by the number of classes.</sub><br>
+<sub>v0.1 is a research baseline: its authors mark it as a research preview, and its base
+model was trained on MS MARCO, whose terms are non-commercial. The v1.0 weights are under
+the MIT licence.</sub><br>
+<sub>Nano-Jev reads at most 512 tokens, so a long IMDB review is classified from its
+start.</sub>
+
+Neither Nano-Jev checkpoint classifies these datasets from their class names. v1.0 is at
+chance on IMDB and AG News, 45.2% and 26.8% against 50.0% and 25.0%, and is right on none
+of the Banking77 rows. v0.1 is above chance on AG News and on Banking77 with class names,
+at 36.8% and 5.8%, where Jev scores 87.6% and 80.4%. Class descriptions raise Jev from
+80.4% to 85.6% on Banking77 and lower v0.1 from 5.8% to 1.8%.
+
+Nano-Jev was trained for three questions about retrieved passages: whether a passage is
+relevant, whether the passages are enough to answer, and whether a claim is supported.
+Its documentation says that answer lists of your own are weak in v1.0 and better in v0.1.
+
+| Dataset | Jev 1.14 | Nano-Jev v1.0 | Nano-Jev v0.1 |
+|---|---|---|---|
+| IMDB | **0.938** | 0.437 | 0.442 |
+| AG News | **0.877** | 0.123 | 0.288 |
+| Banking77, class names | **0.783** | 0.000 | 0.083 |
+| Banking77, class descriptions | **0.835** | 0.000 | 0.016 |
+
+<sub>Bold marks the best macro F1 in each row.</sub><br>
+<sub>On Banking77 a class with no row among the 500 counts as an F1 of 0, for every
+model.</sub>
+
+Macro F1 gives the same order as accuracy in every row: Jev first, then v0.1, then v1.0.
+
+### Speed of Nano-Jev and cost of Jev on the 500-row samples
+
+| Dataset | Classes | Nano-Jev v1.0, seconds | Nano-Jev v0.1, seconds | Nano-Jev v1.0, rows per second | Nano-Jev v0.1, rows per second | Jev 1.14, cost |
+|---|---|---|---|---|---|---|
+| IMDB | 2 | 25.7 | **12.9** | 19.4 | **38.8** | $0.013 |
+| AG News | 4 | 10.3 | **5.4** | 48.4 | **92.9** | $0.008 |
+| Banking77, class names | 77 | 67.9 | **34.9** | 7.4 | **14.3** | $0.022 |
+| Banking77, class descriptions | 77 | 88.4 | **45.4** | 5.7 | **11.0** | $0.053 |
+
+<sub>Bold marks the faster of the two Nano-Jev checkpoints.</sub><br>
+<sub>Seconds are for classifying the 500 rows, on the CPU of an Apple M5 Pro laptop with
+8 threads. Loading the checkpoint and a first untimed call are left out.</sub><br>
+<sub>Each call scores 64 pairs of a text and a class, and on Banking77 one text with its
+77 classes.</sub><br>
+<sub>Packages: nano-jev 1.0.1, torch 2.16.0, transformers 5.27.1. Each run was made once,
+with other programs running on the laptop.</sub><br>
+<sub>Nano-Jev runs locally at no cost. Jev's cost is what OpenRouter charged for the same
+500 rows.</sub>
+
+v0.1 is about twice as fast as v1.0 in every row, for example 38.8 against 19.4 rows per
+second on IMDB. Nano-Jev scores each text with each class, so it slows as classes are
+added: v0.1 does 92.9 rows per second with the 4 classes of AG News and 14.3 with the 77
+of Banking77. IMDB has the fewest classes and is slower than AG News because its reviews
+are long.
+
+The full-test-set numbers come from the metrics files in `results/`. The 500-row
+accuracy, macro F1 and cost numbers come from `compare_models_on_shared_rows.py`, and
+the Nano-Jev times from its metrics files.
 
 ## Usage
 
@@ -148,15 +224,32 @@ Each run fine-tunes `distilbert-base-uncased` on the train split, predicts the t
 split and scores it. The model itself is not saved. It uses a GPU when one is available
 (Apple or NVIDIA) and otherwise the CPU.
 
-### 7. Compare the models on the 500-row sample
+### 7. Nano-Jev on 500 rows
 
 ```
-uv run compare_models_on_shared_rows.py banking77
+uv run baselines/classify_with_nanojev.py imdb --limit 500 --threads 8
+uv run baselines/classify_with_nanojev.py imdb --model v0.1 --limit 500 --threads 8
+uv run baselines/classify_with_nanojev.py banking77 --limit 500 --threads 8 \
+    --class-descriptions
 ```
 
-This prints accuracy and cost for every model with saved predictions for the dataset,
-on the test rows that all of them answered. Here that is the 500-row sample, so it
-produces the two 500-row tables in the Results section.
+Repeat with `ag_news` and `banking77`, and the last command with `--model v0.1`. The
+first run of a checkpoint downloads it from the Hugging Face hub. Later runs need no
+network, and no run needs the OpenRouter key. Every run classifies all its rows again,
+so that its time is that of one whole pass. `--device` selects `cpu` (the default),
+`cuda` or `mps`.
+
+### 8. Compare the models on the 500-row sample
+
+```
+uv run compare_models_on_shared_rows.py banking77 --expect-rows 500
+```
+
+This prints accuracy, macro F1 and cost for every model with saved predictions for the
+dataset, on the test rows that all of them answered. Here that is the 500-row sample, so
+it produces the 500-row tables in the Results section. With `--expect-rows 500` it stops
+if the models share any other number of rows, which happens when a predictions file from
+a smaller trial run is left in `results/`.
 
 ## Cost and time of each step
 
@@ -171,13 +264,17 @@ produces the two 500-row tables in the Results section.
 <sub>Costs are what OpenRouter charged in December 2026. Training times are on an Apple
 M5 Pro laptop GPU.</sub>
 
-The IMDB Jev run is the most expensive step, at $0.62.
+The IMDB Jev run is the most expensive step, at $0.62. The Nano-Jev runs are local and
+cost nothing; their times are in the Results section.
 
 ## Output files
 
 Each run writes two files to `results/<dataset>/`: `<model>_test_predictions.csv` with
 one row per document, and `<model>_test_metrics.json` with accuracy, macro F1, cost and
-per-class precision, recall and F1.
+per-class precision, recall and F1. A Nano-Jev run is saved as
+`nano-jev-<checkpoint>`, followed by `+descriptions` when it used them and by the row
+count when it was sampled, for example `nano-jev-v1.0_500rows`. Its metrics file also
+holds the time of the run, the device, the threads and the package versions.
 
 Expect small differences from the reported numbers. Jev's answers vary slightly between
 identical requests, chat models are not deterministic, and DistilBERT results shift a
@@ -240,6 +337,7 @@ The instruction sent to Jev is the constant `INSTRUCTIONS` in `test_split_runner
 | `prepare_datasets.py` | Downloads IMDB, AG News and Banking77 and writes each as CSVs with a `schema.yaml` |
 | `classify_with_jev.py` | Sends a dataset's test rows to Jev and scores the answers |
 | `baselines/classify_with_llm.py` | Sends a dataset's test rows to any OpenRouter chat model and scores the answers |
+| `baselines/classify_with_nanojev.py` | Classifies a dataset's test rows with a local Nano-Jev checkpoint and scores the answers |
 | `baselines/train_distilbert_baseline.py` | Fine-tunes DistilBERT on the train split and scores the test split |
 | `score_predictions.py` | Scores a predictions CSV against the test labels and saves the metrics |
 | `compare_models_on_shared_rows.py` | Compares a dataset's models on the test rows all of them answered |
@@ -266,6 +364,8 @@ The instruction sent to Jev is the constant `INSTRUCTIONS` in `test_split_runner
 
 - The chat models were scored on 500 rows per dataset. Differences of one or two points
   between them and Jev on that sample are within sampling noise.
+- Nano-Jev was run on the 500-row samples only, with the instruction and class names
+  that Jev gets.
 - The models were run once each. Run-to-run variation was not measured on the full sets.
 - DistilBERT uses fixed settings (3 epochs, learning rate 5e-5, batch size 16) with no
   tuning.
