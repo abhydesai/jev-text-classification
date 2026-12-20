@@ -233,7 +233,8 @@ uv run baselines/classify_with_nanojev.py banking77 --limit 500 --threads 8 \
     --class-descriptions
 ```
 
-Repeat with `ag_news` and `banking77`, and the last command with `--model v0.1`. The
+Repeat with `ag_news` and `banking77`, and the last command with `--model v0.1`.
+Without uv, install `nano-jev==1.0.1`, `httpx` and `pyyaml` first. The
 first run of a checkpoint downloads it from the Hugging Face hub. Later runs need no
 network, and no run needs the OpenRouter key. Every run classifies all its rows again,
 so that its time is that of one whole pass. `--device` selects `cpu` (the default),

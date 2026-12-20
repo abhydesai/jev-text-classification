@@ -35,8 +35,12 @@ def shared_row_comparison(
         model = path.name.removesuffix(SUFFIX)
         by_model[model] = {row[columns["id"]]: row for row in rows}
     shared = set.intersection(*(set(rows) for rows in by_model.values()))
+    counts = ", ".join(f"{model} {len(rows)}" for model, rows in by_model.items())
+    if not shared:
+        raise SystemExit(
+            f"{dataset}: the models share no test rows. Rows per model: {counts}"
+        )
     if expected_rows is not None and len(shared) != expected_rows:
-        counts = ", ".join(f"{model} {len(rows)}" for model, rows in by_model.items())
         raise SystemExit(
             f"{dataset}: the models share {len(shared)} test rows, not {expected_rows}. "
             f"Rows per model: {counts}"
