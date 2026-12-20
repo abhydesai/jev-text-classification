@@ -78,6 +78,8 @@ Both Nano-Jev checkpoints were run on the 500 sampled rows of each test set, wit
 instruction and class names that Jev gets. On Banking77 they were also run with the class
 descriptions. The Jev columns are hosted Jev's scores on those 500 rows.
 
+Accuracy, the share of the 500 rows classified correctly:
+
 | Dataset | Chance | Jev 1.14 | Nano-Jev v1.0 | Nano-Jev v0.1 |
 |---|---|---|---|---|
 | IMDB | 50.0% | **93.8%** | 45.2% | 51.6% |
@@ -105,6 +107,8 @@ Its documentation says that answer lists of your own are weak in v1.0 and better
 Its authors attribute the difference to v0.1's base model, which was trained on MS MARCO
 to match a query with a passage, a skill that carries over to matching a text with a
 label; v1.0 starts from a base model without that training.
+
+Macro F1, the average of each class's F1 score, on the same runs:
 
 | Dataset | Jev 1.14 | Nano-Jev v1.0 | Nano-Jev v0.1 |
 |---|---|---|---|
