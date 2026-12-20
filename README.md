@@ -183,11 +183,18 @@ Expect small differences from the reported numbers. Jev's answers vary slightly 
 identical requests, chat models are not deterministic, and DistilBERT results shift a
 little across hardware.
 
-## Tests
+## Tests and checks
 
 ```
-uv run --with pytest --with pyyaml --with httpx pytest tests
+uv sync
+npm run check
 ```
+
+`npm run check` runs the formatter and linter (ruff), the type checker (ty), a secrets
+scan (gitleaks) and the tests. It needs Node.js and
+[gitleaks](https://github.com/gitleaks/gitleaks) installed. CI runs the same command on
+every push. `uv run lefthook install` sets up a pre-commit hook that runs all of these
+except the tests. `uv run pytest` runs the tests alone.
 
 ## Using Jev on your own dataset
 

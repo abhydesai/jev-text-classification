@@ -21,7 +21,7 @@ from transformers import (
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-from score_predictions import score_predictions  # noqa: E402
+from score_predictions import score_predictions
 
 PRETRAINED = "distilbert-base-uncased"
 MODEL_NAME = "distilbert"

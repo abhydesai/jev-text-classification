@@ -11,3 +11,7 @@ briefs/
 .claude/
 # dataset CSVs are rebuilt by prepare_datasets.py
 datasets/*/*.csv
+
+# what the checks install and write
+node_modules/
+.ruff_cache/
