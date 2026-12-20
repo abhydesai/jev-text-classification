@@ -9,7 +9,7 @@ import argparse
 import httpx
 import yaml
 
-from test_split_runner import ROOT, INSTRUCTIONS, post_with_retries, run_over_test_rows
+from test_split_runner import INSTRUCTIONS, ROOT, post_with_retries, run_over_test_rows
 
 DECISIONS_URL = "https://openrouter.ai/api/alpha/decisions"
 

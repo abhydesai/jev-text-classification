@@ -1,0 +1,46 @@
+# The settings of the checks, and the packages they need. The scripts list their own
+# packages at the top, so running them needs nothing from this file.
+[project]
+name = "jev-text-classification"
+version = "0"
+requires-python = ">=3.10"
+
+[dependency-groups]
+dev = ["httpx", "lefthook", "pytest", "pytest-socket", "pyyaml", "ruff", "ty"]
+
+# The repo is a set of scripts, so there is no package to build or install.
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 90
+
+[tool.ruff.lint]
+extend-select = ["C901"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+# The Hugging Face package, not the repo's `datasets/` folder of the same name.
+[tool.ruff.lint.isort]
+known-third-party = ["datasets"]
+
+# `--disable-socket` turns network access off, so no test can reach a server.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--disable-socket"]
+
+# ty checks a script that lists its own packages apart from the repo, so the repo root
+# is named here for the scripts' imports of each other.
+[tool.ty.environment]
+extra-paths = ["."]
+
+# These two scripts import torch, transformers and the Hugging Face `datasets` package,
+# which the checks do not install. The repo's own `datasets/` folder is also found under
+# that name, so the missing package shows as a missing member.
+[[tool.ty.overrides]]
+include = ["baselines/train_distilbert_baseline.py", "prepare_datasets.py"]
+
+[tool.ty.overrides.rules]
+import-not-found = "ignore"
+missing-module-member = "ignore"
