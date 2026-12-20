@@ -14,6 +14,8 @@ package = false
 
 [tool.ruff]
 line-length = 90
+# The folders whose modules are the repo's own, for the order of imports.
+src = [".", "baselines"]
 
 [tool.ruff.lint]
 extend-select = ["C901"]
@@ -30,16 +32,20 @@ known-third-party = ["datasets"]
 testpaths = ["tests"]
 addopts = ["--disable-socket"]
 
-# ty checks a script that lists its own packages apart from the repo, so the repo root
-# is named here for the scripts' imports of each other.
+# ty checks a script that lists its own packages apart from the repo, so the folders
+# of the scripts are named here for their imports of each other.
 [tool.ty.environment]
-extra-paths = ["."]
+extra-paths = [".", "baselines"]
 
-# These two scripts import torch, transformers and the Hugging Face `datasets` package,
-# which the checks do not install. The repo's own `datasets/` folder is also found under
-# that name, so the missing package shows as a missing member.
+# These scripts import torch, transformers, nano-jev and the Hugging Face `datasets`
+# package, which the checks do not install. The repo's own `datasets/` folder is also
+# found under that name, so the missing package shows as a missing member.
 [[tool.ty.overrides]]
-include = ["baselines/train_distilbert_baseline.py", "prepare_datasets.py"]
+include = [
+    "baselines/classify_with_nanojev.py",
+    "baselines/train_distilbert_baseline.py",
+    "prepare_datasets.py",
+]
 
 [tool.ty.overrides.rules]
 import-not-found = "ignore"
