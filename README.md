@@ -102,6 +102,9 @@ at 36.8% and 5.8%, where Jev scores 87.6% and 80.4%. Class descriptions raise Je
 Nano-Jev was trained for three questions about retrieved passages: whether a passage is
 relevant, whether the passages are enough to answer, and whether a claim is supported.
 Its documentation says that answer lists of your own are weak in v1.0 and better in v0.1.
+Its authors attribute the difference to v0.1's base model, which was trained on MS MARCO
+to match a query with a passage, a skill that carries over to matching a text with a
+label; v1.0 starts from a base model without that training.
 
 | Dataset | Jev 1.14 | Nano-Jev v1.0 | Nano-Jev v0.1 |
 |---|---|---|---|
