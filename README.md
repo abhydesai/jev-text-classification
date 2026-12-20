@@ -72,7 +72,13 @@ with one of the class names.</sub>
 <sub>Bold marks the lowest cost in each row. Costs are as reported by OpenRouter in
 December 2026.</sub>
 
-### Nano-Jev on the 500-row samples
+### Nano-Jev, a model independent of TypeSafe, on the 500-row samples
+
+Nano-Jev is an independent project that takes Jev's question format; it is not from
+TypeSafe. It was trained for three questions about retrieved passages: whether a passage
+is relevant, whether the passages are enough to answer, and whether a claim is supported.
+Classifying a text by sentiment, topic or intent is outside that training. This section
+tests whether Nano-Jev can still stand in for Jev on these datasets.
 
 Both Nano-Jev checkpoints were run on the 500 sampled rows of each test set, with the
 instruction and class names that Jev gets. On Banking77 they were also run with the class
@@ -101,10 +107,8 @@ of the Banking77 rows. v0.1 is above chance on AG News and on Banking77 with cla
 at 36.8% and 5.8%, where Jev scores 87.6% and 80.4%. Class descriptions raise Jev from
 80.4% to 85.6% on Banking77 and lower v0.1 from 5.8% to 1.8%.
 
-Nano-Jev was trained for three questions about retrieved passages: whether a passage is
-relevant, whether the passages are enough to answer, and whether a claim is supported.
-Its documentation says that answer lists of your own are weak in v1.0 and better in v0.1.
-Its authors attribute the difference to v0.1's base model, which was trained on MS MARCO
+Nano-Jev's documentation says that answer lists of your own are weak in v1.0 and better
+in v0.1. Its authors attribute the difference to v0.1's base model, which was trained on MS MARCO
 to match a query with a passage, a skill that carries over to matching a text with a
 label; v1.0 starts from a base model without that training.
 
